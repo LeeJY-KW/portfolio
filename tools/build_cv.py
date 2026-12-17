@@ -241,7 +241,7 @@ ol li {{ margin-bottom: 1.2mm; break-inside: avoid; padding-left: 1mm; }}
 </style>
 </head>
 <body>
-<div class="tools">{f'<a class="alt" href="{e(site)}">웹사이트</a>' if site else ""}<a class="alt" href="{other["page"].replace("index.html", "./")}">{other["label"]} 이력서</a><a href="{v["pdf"]}" download>{v["label"]} PDF 다운로드</a></div>
+<div class="tools">{f'<a class="alt" href="{e(site)}">웹사이트</a>' if site else ""}<a class="alt" href="{other["page"].replace("index.html", "./")}">{other["label"]} 이력서</a><a href="{v["pdf"]}?v={src_hash[:8]}" download>{v["label"]} PDF 다운로드</a></div>
 <main class="sheet">
 <header>
   <div class="id">

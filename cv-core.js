@@ -174,10 +174,17 @@
       `<a href="?v=${esc(v.key)}"${v.key === cv.variant.key ? ' aria-current="page"' : ""}>${esc(v.label)}</a>`).join("")}</div>`
     : "");
 
+  // rev: short hash of cv.json. The CV PDFs are built from cv.json, so links add ?v=rev and a
+  // cached old PDF (Cloudflare and browsers keep static files for hours) is never served.
+  let rev = "";
   async function load(url = "cv.json") {
     const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error(`${url}을 불러오지 못했습니다 (${res.status})`);
-    return res.json();
+    const text = await res.text();
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+    rev = (h >>> 0).toString(16);
+    return JSON.parse(text);
   }
 
   function boot(render) {
@@ -191,5 +198,5 @@
     });
   }
 
-  window.CVCore = { esc, safeHref, range, authors, links, pubs, kinds, kindName, when, byDateDesc, counts, tagName, thread, updated, load, boot, CAT, events, news, bibtex, jsonld, variant, ordered, variantSwitch };
+  window.CVCore = { esc, safeHref, range, authors, links, pubs, kinds, kindName, when, byDateDesc, counts, tagName, thread, updated, load, boot, CAT, events, news, bibtex, jsonld, variant, ordered, variantSwitch, rev: () => rev };
 })();
