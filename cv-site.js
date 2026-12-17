@@ -162,7 +162,7 @@ function makeKit(cv) {
     ${nav ? `<nav class="menu" aria-label="섹션 이동">${nav.map(([id, l]) => `<a href="#${id}" data-id="${id}">${l}</a>`).join("")}</nav>` : ""}
     <div class="tools">${tools}
       <a class="btn" href="${C.safeHref(cv.github)}" aria-label="GitHub">${I.gh}<span>GitHub</span></a>
-      <a class="btn dark" href="${base}cv/Joon_Young_Lee_CV.pdf" download aria-label="이력서 PDF 내려받기">${I.pdf}<span>CV 다운로드</span></a>
+      <a class="btn dark" href="${base}cv/Joon_Young_Lee_${from === "general" ? "Developer" : "Research"}_CV.pdf" download aria-label="${from === "general" ? "개발자용" : "연구용"} 이력서 PDF 내려받기">${I.pdf}<span>CV 다운로드</span></a>
     </div></div>`;
 
   return { C, esc, base, from, itemHref, linkA, sig, sigRow, legend, head, hasFig, paperArt, media, related, dataList, bar };

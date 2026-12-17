@@ -23,7 +23,7 @@
   "profiles": {
     "research": { "label": "연구자용", "lead": [] },
     "general": {
-      "label": "AI 개발용",
+      "label": "AI 개발용", "paper": { "subtitle": "AI applications, AI agents and Biosignal models", "footer": "Developer CV" },
       "lead": ["projects", "skills"],
       "hero": {
         "eyebrow": "AI Engineering",
