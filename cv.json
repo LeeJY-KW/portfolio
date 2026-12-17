@@ -1,6 +1,6 @@
 {
   "_about": "웹 CV의 유일한 내용 파일. 디자인(html)은 이 파일만 읽는다. 필드 설명은 CV_DATA_GUIDE.md, 검사는 python -I tools/check_cv.py cv.json",
-  "updated": "2026-12-03",
+  "updated": "2026-12-17",
   "name": { "ko": "이준영", "en": "Joon Young Lee" },
   "affiliation": "광운대학교 전자통신공학과 석사과정",
   "github": "https://github.com/LeeJY-KW",
@@ -385,7 +385,7 @@
       "title": "NeuroTruth",
       "sub": "웨어러블 생체신호 기반 갈망 추정과 중재 대화 멀티에이전트 앱",
       "role": "직접 개발",
-      "detail": "NeuroSync에서 설계한 멀티에이전트와 프롬프트 구조를 갈망 중재용으로 옮겨 직접 개발했습니다. PPG/EDA 갈망 추정 모델을 연동하고, 갈망이 높게 추정되면 추정값과 분석 요약을 대화 에이전트로 넘깁니다. MET/CBT 기반 비임상 중재 프롬프트, 비진단/비처방 출력 검증, 질문과 거절 이력 기반 반복 질문 차단, 119/109 위기 안내 우선 처리를 구성했습니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
+      "detail": "NeuroSync에서 설계한 멀티에이전트와 프롬프트 구조를 갈망 중재용으로 옮겨 직접 개발했습니다. PPG/EDA 갈망 추정 모델을 연동하고, 갈망이 높게 추정되면 추정값과 분석 요약을 대화 에이전트로 넘깁니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
       "stack": ["SKT A.X-K1", "A.X STT", "AWS Bedrock", "PPG/EDA 갈망 추정 모델"],
       "links": [{ "label": "코드", "href": "https://github.com/Neuro-AI-Lab/neurotruth" }],
       "videos": [
@@ -417,7 +417,7 @@
       "title": "SAM Test",
       "sub": "영상 자극 감정 평가(Self-Assessment Manikin) 수집 웹",
       "role": "직접 개발",
-      "detail": "참가자가 영상을 끝까지 보고 SAM 그림 척도로 감정을 평가하는 Flask 웹 앱을 직접 개발했습니다. Valence, Arousal, Dominance 등 6개 문항을 받아 범위를 검사하고, 관리자는 결과를 CSV로 내려받습니다. 오라클 클라우드에 Cloudflare Tunnel로 배포했습니다.",
+      "detail": "참가자가 영상을 끝까지 보고 SAM 그림 척도로 감정을 평가하는 Flask 웹 앱을 직접 개발했습니다. Valence, Arousal, Dominance 등 6개 문항의 응답 범위를 검사해 저장하고, 참가자별 평가 결과를 CSV로 정리해 내보냅니다.",
       "stack": ["Python/Flask", "MySQL", "Oracle Cloud", "Cloudflare Tunnel"],
       "links": [
         { "label": "데모", "href": "https://joonyoung-lee.site/sam-demo/" },
