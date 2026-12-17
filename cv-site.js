@@ -296,7 +296,8 @@ function renderMain(cv) {
 
   const num = (s) => parseFloat(String(s)) || 0;
   // Hero backdrop: a live recording behind the whole hero, filled in by liveStrip() after render.
-  const trace = `<div class="trace" id="trace" aria-hidden="true"><canvas></canvas></div>`;
+  // Research page only; the AI developer page keeps a plain hero.
+  const trace = devFirst ? "" : `<div class="trace" id="trace" aria-hidden="true"><canvas></canvas></div>`;
   const evs = C.events(cv);
   const years = [...new Set(evs.map((e) => e.y))];
   const cats = Object.keys(C.CAT).filter((c) => evs.some((e) => e.cat === c));
@@ -488,7 +489,8 @@ function renderMain(cv) {
   startEffects();
   // Recorded signals when cv.json names a file, otherwise the model.
   const strip = $("#trace");
-  if (cv.signals && relSrc(cv.signals)) {
+  if (!strip) { /* no backdrop on this page */ }
+  else if (cv.signals && relSrc(cv.signals)) {
     fetch(base + cv.signals).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((j) => { const ch = dataChannels(j); liveStrip(strip, ch.length ? ch : modelChannels(), ch.length ? j.source : ""); })
       .catch(() => liveStrip(strip, modelChannels()));

@@ -73,7 +73,7 @@ ul, ol { list-style: none; padding: 0; }
 .me dl div { display: grid; grid-template-columns: 2.6rem 1fr; gap: .5rem; font-size: .84rem; line-height: 1.55; }
 .me dt { color: var(--muted); }
 .me dd { color: var(--ink); font-weight: 500; }
-/* Live recording behind the whole hero: faint traces, strongest on the right, away from the text. */
+/* Live recording behind the research hero (not on the AI developer page): faint, strongest on the right. */
 .trace { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #b9c1cf;
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.22) 0%, rgba(0,0,0,.4) 50%, #000 85%);
   mask-image: linear-gradient(to right, rgba(0,0,0,.22) 0%, rgba(0,0,0,.4) 50%, #000 85%); }
