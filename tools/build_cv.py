@@ -23,7 +23,8 @@ VARIANTS = {
     "research": {"page": "index.html", "pdf": "Joon_Young_Lee_Research_CV.pdf", "label": "연구용"},
     "general": {"page": "developer.html", "pdf": "Joon_Young_Lee_Developer_CV.pdf", "label": "개발자용"},
 }
-CODE_LINKS = ("코드", "데모")  # project links worth printing; videos and articles stay on the website
+# Projects may carry cvDetail / cvStack: shorter text for the printed CV (the website keeps detail / stack).
+# The printed CV lists no project links or roles; those stay on the website.
 CHROME = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -91,17 +92,18 @@ def patents(pats):
     return (f'<div class="note">{e(shared)}</div>' if shared else "") + f"<ol>{lis}</ol>"
 
 
+def cv_stack(p):
+    return p["cvStack"] if "cvStack" in p else p.get("stack", [])
+
+
 def project_full(p):
-    """Developer CV: what was built, with stack and code/demo addresses."""
-    links = [f'{e(l["label"])} <a href="{e(l["href"])}">{e(l["href"].replace("https://", ""))}</a>'
-             for l in p.get("links", []) if l.get("label") in CODE_LINKS]
-    extra = [f'<b>Stack</b> {e(", ".join(p["stack"]))}'] if p.get("stack") else []
-    extra += links
-    sub = e(p.get("role", ""))
-    if p.get("detail"):
-        sub += f'<div class="para">{e(p["detail"])}</div>'
-    if extra:
-        sub += f'<div class="small">{" &nbsp;|&nbsp; ".join(extra)}</div>'
+    """Developer CV: what was built and with what; no roles or links."""
+    sub = ""
+    detail = p.get("cvDetail") or p.get("detail")
+    if detail:
+        sub += f'<div class="para">{e(detail)}</div>'
+    if cv_stack(p):
+        sub += f'<div class="small"><b>Stack</b> {e(", ".join(cv_stack(p)))}</div>'
     return row(f'{e(p["title"])} — {e(p.get("sub", ""))}', dates(p), sub)
 
 
@@ -167,8 +169,7 @@ def build(cv, src_hash, key="research"):
             ("Conference Papers", ol(
                 f'<li><b>{e(p["title"])}</b><br>{authors(p, me)}.<br>{venue(p)}</li>' for p in pubs if p["kind"] == "conf")),
             ("Projects", "".join(
-                row(f'{e(p["title"])} — {e(p.get("sub", ""))}', dates(p),
-                    e(p.get("role", "")) + (f' · {e(", ".join(p.get("stack", [])))}' if p.get("stack") else ""))
+                row(f'{e(p["title"])} — {e(p.get("sub", ""))}', dates(p), e(", ".join(cv_stack(p))))
                 for p in cv.get("projects", []))),
             awards, pats, skills,
         ]

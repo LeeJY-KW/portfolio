@@ -29,7 +29,9 @@
 | 연구용 | `cv/index.html` | 학력, 경력, 연구과제, 논문(저자, 쪽, DOI까지), 프로젝트, 수상, 특허, 기술 |
 | 개발자용 | `cv/developer.html` | 요약, 프로젝트(설명, 스택, 코드와 데모 주소), 기술, 수상, 학력, 경력, 논문(한 줄씩), 연구과제, 특허 |
 
-둘 다 `tools/build_cv.py`가 `cv.json`에서 만들며, 영상과 그림은 넣지 않습니다. 머리말 문구와 꼬리말은 `cv.json`의 `paper`(`title`, `subtitle`, `site`, `footer`)에서 가져오고, 개발자용은 `profiles.general.paper`에 적은 값으로 덮어씁니다. 개발자용 요약은 `profiles.general.statement`입니다. 손으로 고치지 말고 `cv.json`을 고친 뒤 다시 만드세요.
+둘 다 `tools/build_cv.py`가 `cv.json`에서 만들며, 영상과 그림은 넣지 않습니다. 머리말 문구와 꼬리말은 `cv.json`의 `paper`(`title`, `subtitle`, `site`, `footer`)에서 가져오고, 개발자용은 `profiles.general.paper`에 적은 값으로 덮어씁니다. 개발자용 요약은 `profiles.general.statement`입니다.
+
+PDF에는 프로젝트의 역할(`role`)과 링크를 넣지 않습니다. 프로젝트에 `cvDetail`이 있으면 PDF에서는 `detail` 대신 그 짧은 설명을, `cvStack`이 있으면 `stack` 대신 그 목록을 씁니다(빈 목록이면 스택 줄을 뺍니다). 웹사이트는 계속 `detail`과 `stack`을 씁니다. 손으로 고치지 말고 `cv.json`을 고친 뒤 다시 만드세요.
 
 같은 페이지를 다른 폴더에 만들려면 `--out`을 씁니다. 예: `python -I tools/build_cv.py --out ../LeeJY-KW.github.io`
 

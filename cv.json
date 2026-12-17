@@ -385,7 +385,7 @@
       "title": "NeuroTruth",
       "sub": "웨어러블 생체신호 기반 갈망 추정과 중재 대화 멀티에이전트 앱",
       "role": "직접 개발",
-      "detail": "NeuroSync에서 설계한 멀티에이전트와 프롬프트 구조를 갈망 중재용으로 옮겨 직접 개발했습니다. PPG/EDA 갈망 추정 모델을 연동하고, 갈망이 높게 추정되면 추정값과 분석 요약을 대화 에이전트로 넘깁니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
+      "cvDetail": "NeuroSync의 멀티에이전트와 프롬프트 구조를 갈망 중재용으로 옮겨 개발했습니다. PPG/EDA 갈망 추정 모델을 연동하고, 갈망이 높게 추정되면 추정값과 분석 요약을 대화 에이전트로 넘깁니다. AI Champion(NIPA/TTA) 본선 진출(팀).", "detail": "NeuroSync에서 설계한 멀티에이전트와 프롬프트 구조를 갈망 중재용으로 옮겨 직접 개발했습니다. PPG/EDA 갈망 추정 모델을 연동하고, 갈망이 높게 추정되면 추정값과 분석 요약을 대화 에이전트로 넘깁니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
       "stack": ["SKT A.X-K1", "A.X STT", "AWS Bedrock", "PPG/EDA 갈망 추정 모델"],
       "links": [{ "label": "코드", "href": "https://github.com/Neuro-AI-Lab/neurotruth" }],
       "videos": [
@@ -401,7 +401,7 @@
       "title": "NeuroSync",
       "sub": "대화 문진과 의료진용 대시보드",
       "role": "프롬프트 엔지니어링, 멀티에이전트 구성",
-      "detail": "심리 상담과 문진 내용을 확인하는 대화형 문진 앱에서 프롬프트 엔지니어링과 멀티에이전트 구성을 맡았습니다. 오케스트레이터, 대화, 임상 슬롯, 안전 분류, 근거 검증, 인계 보고서 에이전트로 책임을 나누고 버전 관리되는 프롬프트를 설계했습니다. 앱과 의료진 대시보드 전체는 팀 단위로 개발했습니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
+      "cvDetail": "심리 상담과 문진 내용을 확인하는 대화형 문진 앱에서 프롬프트 엔지니어링과 멀티에이전트 구성을 맡았습니다. 앱과 의료진 대시보드는 팀 단위로 개발했습니다. AI Champion(NIPA/TTA) 본선 진출(팀).", "cvStack": [], "detail": "심리 상담과 문진 내용을 확인하는 대화형 문진 앱에서 프롬프트 엔지니어링과 멀티에이전트 구성을 맡았습니다. 오케스트레이터, 대화, 임상 슬롯, 안전 분류, 근거 검증, 인계 보고서 에이전트로 책임을 나누고 버전 관리되는 프롬프트를 설계했습니다. 앱과 의료진 대시보드 전체는 팀 단위로 개발했습니다. AI Champion(NIPA/TTA) 본선 진출(팀).",
       "stack": ["멀티에이전트 오케스트레이션", "프롬프트 버전 관리"],
       "links": [{ "label": "코드", "href": "https://github.com/Neuro-AI-Lab/neurosync" }],
       "videos": [
@@ -417,7 +417,7 @@
       "title": "SAM Test",
       "sub": "영상 자극 감정 평가(Self-Assessment Manikin) 수집 웹",
       "role": "직접 개발",
-      "detail": "참가자가 영상을 끝까지 보고 SAM 그림 척도로 감정을 평가하는 Flask 웹 앱을 직접 개발했습니다. Valence, Arousal, Dominance 등 6개 문항의 응답 범위를 검사해 저장하고, 참가자별 평가 결과를 CSV로 정리해 내보냅니다.",
+      "cvDetail": "참가자가 영상을 끝까지 보고 SAM 그림 척도로 감정을 평가하는 Flask 웹 앱을 개발했습니다. Valence, Arousal, Dominance 등 6개 문항의 응답 범위를 검사해 저장하고, 참가자별 평가 결과를 CSV로 정리해 내보냅니다.", "cvStack": ["Python/Flask", "MySQL"], "detail": "참가자가 영상을 끝까지 보고 SAM 그림 척도로 감정을 평가하는 Flask 웹 앱을 직접 개발했습니다. Valence, Arousal, Dominance 등 6개 문항의 응답 범위를 검사해 저장하고, 참가자별 평가 결과를 CSV로 정리해 내보냅니다.",
       "stack": ["Python/Flask", "MySQL", "Oracle Cloud", "Cloudflare Tunnel"],
       "links": [
         { "label": "데모", "href": "https://joonyoung-lee.site/sam-demo/" },
