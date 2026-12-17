@@ -251,12 +251,13 @@ function liveStrip(box, chans, note) {
     ctx.clearRect(0, 0, W, H);
     const lane = H / chans.length;
     ctx.lineWidth = 1.2; ctx.lineJoin = "round";
+    const ink = getComputedStyle(box).color;  // set in CSS (.trace color) so the backdrop stays faint
     chans.forEach((c, i) => {
-      const y0 = lane * (i + .5), amp = lane * .42;
-      ctx.strokeStyle = "#9aa3b5"; ctx.beginPath();
+      const y0 = lane * (i + .5), amp = Math.min(lane * .42, 46);
+      ctx.strokeStyle = ink; ctx.beginPath();
       for (let x = 0; x < W; x++) { const y = y0 - buf[i][(head + x) % W] * amp; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke();
-      ctx.fillStyle = "#1b2a4a"; ctx.beginPath(); ctx.arc(W - 3, y0 - buf[i][(head + W - 1) % W] * amp, 2.2, 0, 7); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(W - 3, y0 - buf[i][(head + W - 1) % W] * amp, 2.2, 0, 7); ctx.fill();
     });
   };
   let raf = 0, last = 0, acc = 0;
@@ -294,7 +295,7 @@ function renderMain(cv) {
     root.alt ? `<a class="btn alt" href="${esc(root.alt)}">${esc(root.altLabel || "다른 버전")}</a>` : "");
 
   const num = (s) => parseFloat(String(s)) || 0;
-  // Hero backdrop: a live recording strip, filled in by liveStrip() after render.
+  // Hero backdrop: a live recording behind the whole hero, filled in by liveStrip() after render.
   const trace = `<div class="trace" id="trace" aria-hidden="true"><canvas></canvas></div>`;
   const evs = C.events(cv);
   const years = [...new Set(evs.map((e) => e.y))];
