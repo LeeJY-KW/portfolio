@@ -463,7 +463,7 @@
     { "group": "연구 분야", "items": "생체신호 처리(EEG, PPG, EDA/GSR, 안구운동), 멀티모달 융합, 그래프 신경망(GCN, HAN), 그래프 대조학습" },
     {
       "group": "AI 에이전트",
-      "items": "멀티에이전트 구성(오케스트레이터, 대화, 안전 분류, 근거 검증, 인계 보고서 에이전트), 프롬프트 엔지니어링(버전 관리, 비진단 출력 검증, 반복 질문 차단, 위기 안내 우선 처리), LLM/STT API 연동(SKT A.X-K1, A.X STT, AWS Bedrock)"
+      "items": "멀티에이전트 구성, 프롬프트 엔지니어링, LLM/STT API 연동(SKT A.X-K1, A.X STT, AWS Bedrock)"
     },
     { "group": "언어/프레임워크", "items": "Python, PyTorch, TensorFlow/Keras, Flask, C, C#" }
   ]
